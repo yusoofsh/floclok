@@ -1,0 +1,32 @@
+import { v } from "convex/values";
+import { query } from "./_generated/server";
+
+export const regions = query({
+  handler: async (ctx) => ctx.db.query("regions").collect(),
+});
+
+export const vehicles = query({
+  args: { regionId: v.optional(v.id("regions")) },
+  handler: async (ctx, args) => {
+    if (args.regionId) {
+      return await ctx.db
+        .query("vehicles")
+        .withIndex("by_region", (q) => q.eq("regionId", args.regionId as any))
+        .collect();
+    }
+    return await ctx.db.query("vehicles").collect();
+  },
+});
+
+export const drivers = query({
+  args: { regionId: v.optional(v.id("regions")) },
+  handler: async (ctx, args) => {
+    if (args.regionId) {
+      return await ctx.db
+        .query("drivers")
+        .withIndex("by_region", (q) => q.eq("regionId", args.regionId as any))
+        .collect();
+    }
+    return await ctx.db.query("drivers").collect();
+  },
+});

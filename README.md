@@ -1,4 +1,4 @@
-# floclok
+# Fleet Vehicle Booking
 
 This project was created with [Better-T-Stack](https://github.com/AmanVarshney01/create-better-t-stack), a modern TypeScript stack that combines React, TanStack Start, Convex, and more.
 
@@ -64,3 +64,41 @@ floclok/
 - `bun dev:web`: Start only the web application
 - `bun dev:setup`: Setup and configure your Convex project
 - `bun check-types`: Check TypeScript types across all apps
+
+---
+
+## Fleet Booking (Demo) — Quick Start
+
+**Stack**: Bun • TanStack Start • Convex
+
+### Demo Accounts
+- **Admin** — `admin@example.com` *(select from user switcher)*
+- **Approver L1** — `approver1@example.com`
+- **Approver L2** — `approver2@example.com`
+
+> This demo uses an **impersonate user switcher** in the header (no passwords). Pick a user to act as.
+
+### Run locally
+```bash
+bun install
+bun run dev:setup          # initialize Convex project (first time)
+bun run dev                # start web (3001) + convex dev
+# seed demo data in Convex shell (one-time):
+#   npx convex dev (already running) -> open Functions → Run api.users.seedDemo in dashboard
+```
+
+### How to use
+
+1. In header, choose **Admin**.
+2. **Bookings → New**: pick region, vehicle, driver, set Start/End, Purpose, **choose ≥2 approvers** (ordered), Submit.
+3. Switch to **Approver 1**: Approvals → Approve/Reject (add note).
+4. Then **Approver 2** decides. If both approve → status **approved**.
+5. **Reports**: choose period → **Export Excel** to download `.xlsx`.
+6. Activity logs are recorded for create/submit/approve/reject/cancel/export.
+
+### Tech versions
+
+* **Bun** 1.x
+* **TanStack Start** (React 19)
+* **Convex** 1.25
+* Excel export: **xlsx**
