@@ -13,6 +13,8 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "convex": "^1.27.0"
+    "@convex-dev/crons": "^0.1.9",
+    "convex": "^1.27.0",
+    "xlsx": "^0.18.5"
   }
 }

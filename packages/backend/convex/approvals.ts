@@ -1,5 +1,6 @@
 import { v } from "convex/values";
 import { api } from "./_generated/api";
+import type { Doc } from "./_generated/dataModel";
 import { mutation, query } from "./_generated/server";
 
 export const myInbox = query({
@@ -11,12 +12,21 @@ export const myInbox = query({
       (a) => String(a.approverId) === String(asUserId) && a.status === "pending"
     );
 
-    const results: any[] = [];
+    const results: Array<{
+      approval: Doc<"bookingApprovals">;
+      booking: Doc<"bookings">;
+    }> = [];
     for (const a of mine) {
       const b = await ctx.db.get(a.bookingId);
-      if (!b) continue;
-      if (b.status !== "pending") continue;
-      if (b.currentLevel !== a.level) continue;
+      if (!b) {
+        continue;
+      }
+      if (b.status !== "pending") {
+        continue;
+      }
+      if (b.currentLevel !== a.level) {
+        continue;
+      }
       results.push({ approval: a, booking: b });
     }
     return results.sort((x, y) => x.booking.startAt - y.booking.startAt);
@@ -32,15 +42,23 @@ export const decide = mutation({
   },
   handler: async (ctx, { asUserId, bookingApprovalId, decision, note }) => {
     const ap = await ctx.db.get(bookingApprovalId);
-    if (!ap) throw new Error("Approval not found.");
-    if (String(ap.approverId) !== String(asUserId))
+    if (!ap) {
+      throw new Error("Approval not found.");
+    }
+    if (String(ap.approverId) !== String(asUserId)) {
       throw new Error("Not your approval.");
-    if (ap.status !== "pending") throw new Error("Already decided.");
+    }
+    if (ap.status !== "pending") {
+      throw new Error("Already decided.");
+    }
 
     const booking = await ctx.db.get(ap.bookingId);
-    if (!booking) throw new Error("Booking missing.");
-    if (booking.status !== "pending" || booking.currentLevel !== ap.level)
+    if (!booking) {
+      throw new Error("Booking missing.");
+    }
+    if (booking.status !== "pending" || booking.currentLevel !== ap.level) {
       throw new Error("Not active level.");
+    }
 
     await ctx.db.patch(bookingApprovalId, {
       status: decision,
@@ -69,9 +87,7 @@ export const decide = mutation({
     // approved: check if there is next level
     const all = await ctx.db
       .query("bookingApprovals")
-      .withIndex("by_booking_level", (q: any) =>
-        q.eq("bookingId", ap.bookingId)
-      )
+      .withIndex("by_booking_level", (q) => q.eq("bookingId", ap.bookingId))
       .collect();
     const maxLevel = Math.max(...all.map((x) => x.level));
     if (ap.level < maxLevel) {

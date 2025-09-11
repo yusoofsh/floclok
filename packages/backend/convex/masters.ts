@@ -8,10 +8,11 @@ export const regions = query({
 export const vehicles = query({
   args: { regionId: v.optional(v.id("regions")) },
   handler: async (ctx, args) => {
-    if (args.regionId) {
+    const { regionId } = args;
+    if (regionId) {
       return await ctx.db
         .query("vehicles")
-        .withIndex("by_region", (q) => q.eq("regionId", args.regionId as any))
+        .withIndex("by_region", (q) => q.eq("regionId", regionId))
         .collect();
     }
     return await ctx.db.query("vehicles").collect();
@@ -21,10 +22,11 @@ export const vehicles = query({
 export const drivers = query({
   args: { regionId: v.optional(v.id("regions")) },
   handler: async (ctx, args) => {
-    if (args.regionId) {
+    const { regionId } = args;
+    if (regionId) {
       return await ctx.db
         .query("drivers")
-        .withIndex("by_region", (q) => q.eq("regionId", args.regionId as any))
+        .withIndex("by_region", (q) => q.eq("regionId", regionId))
         .collect();
     }
     return await ctx.db.query("drivers").collect();
