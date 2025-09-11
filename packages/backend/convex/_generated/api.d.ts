@@ -13,16 +13,8 @@ import type {
   FilterApi,
   FunctionReference,
 } from "convex/server";
-import type * as activity from "../activity.js";
-import type * as approvals from "../approvals.js";
-import type * as bookings from "../bookings.js";
-import type * as crons from "../crons.js";
-import type * as dashboard from "../dashboard.js";
-import type * as healtz from "../healtz.js";
-import type * as masters from "../masters.js";
-import type * as reports from "../reports.js";
+import type * as healthCheck from "../healthCheck.js";
 import type * as todos from "../todos.js";
-import type * as users from "../users.js";
 
 /**
  * A utility for referencing Convex functions in your app's API.
@@ -33,16 +25,8 @@ import type * as users from "../users.js";
  * ```
  */
 declare const fullApi: ApiFromModules<{
-  activity: typeof activity;
-  approvals: typeof approvals;
-  bookings: typeof bookings;
-  crons: typeof crons;
-  dashboard: typeof dashboard;
-  healtz: typeof healtz;
-  masters: typeof masters;
-  reports: typeof reports;
+  healthCheck: typeof healthCheck;
   todos: typeof todos;
-  users: typeof users;
 }>;
 export declare const api: FilterApi<
   typeof fullApi,

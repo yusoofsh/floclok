@@ -45,11 +45,11 @@ function NewBooking() {
     const startAt = new Date(state.startAt).getTime();
     const endAt = new Date(state.endAt).getTime();
     const bookingId = await createDraft({
-      asUserId,
+      asUserId: asUserId as any,
       payload: {
-        regionId,
-        vehicleId: state.vehicleId,
-        driverId: state.driverId,
+        regionId: regionId as any,
+        vehicleId: state.vehicleId as any,
+        driverId: state.driverId as any,
         startAt,
         endAt,
         purpose: state.purpose,
@@ -57,11 +57,11 @@ function NewBooking() {
       },
     });
     await setApprovers({
-      asUserId,
-      bookingId,
-      approverIds: state.approverIds,
+      asUserId: asUserId as any,
+      bookingId: bookingId as any,
+      approverIds: state.approverIds as any,
     });
-    await submit({ asUserId, bookingId });
+    await submit({ asUserId: asUserId as any, bookingId: bookingId as any });
     nav({ to: "/bookings/$id", params: { id: String(bookingId) } });
   }
 

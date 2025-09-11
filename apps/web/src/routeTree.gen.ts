@@ -11,11 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TodosRouteImport } from './routes/todos'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ReportsIndexRouteImport } from './routes/reports/index'
-import { Route as BookingsIndexRouteImport } from './routes/bookings/index'
-import { Route as ApprovalsIndexRouteImport } from './routes/approvals/index'
-import { Route as BookingsNewRouteImport } from './routes/bookings/new'
-import { Route as BookingsIdRouteImport } from './routes/bookings/$id'
 
 const TodosRoute = TodosRouteImport.update({
   id: '/todos',
@@ -27,98 +22,31 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ReportsIndexRoute = ReportsIndexRouteImport.update({
-  id: '/reports/',
-  path: '/reports/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookingsIndexRoute = BookingsIndexRouteImport.update({
-  id: '/bookings/',
-  path: '/bookings/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApprovalsIndexRoute = ApprovalsIndexRouteImport.update({
-  id: '/approvals/',
-  path: '/approvals/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookingsNewRoute = BookingsNewRouteImport.update({
-  id: '/bookings/new',
-  path: '/bookings/new',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookingsIdRoute = BookingsIdRouteImport.update({
-  id: '/bookings/$id',
-  path: '/bookings/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/todos': typeof TodosRoute
-  '/bookings/$id': typeof BookingsIdRoute
-  '/bookings/new': typeof BookingsNewRoute
-  '/approvals': typeof ApprovalsIndexRoute
-  '/bookings': typeof BookingsIndexRoute
-  '/reports': typeof ReportsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/todos': typeof TodosRoute
-  '/bookings/$id': typeof BookingsIdRoute
-  '/bookings/new': typeof BookingsNewRoute
-  '/approvals': typeof ApprovalsIndexRoute
-  '/bookings': typeof BookingsIndexRoute
-  '/reports': typeof ReportsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/todos': typeof TodosRoute
-  '/bookings/$id': typeof BookingsIdRoute
-  '/bookings/new': typeof BookingsNewRoute
-  '/approvals/': typeof ApprovalsIndexRoute
-  '/bookings/': typeof BookingsIndexRoute
-  '/reports/': typeof ReportsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/todos'
-    | '/bookings/$id'
-    | '/bookings/new'
-    | '/approvals'
-    | '/bookings'
-    | '/reports'
+  fullPaths: '/' | '/todos'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/todos'
-    | '/bookings/$id'
-    | '/bookings/new'
-    | '/approvals'
-    | '/bookings'
-    | '/reports'
-  id:
-    | '__root__'
-    | '/'
-    | '/todos'
-    | '/bookings/$id'
-    | '/bookings/new'
-    | '/approvals/'
-    | '/bookings/'
-    | '/reports/'
+  to: '/' | '/todos'
+  id: '__root__' | '/' | '/todos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TodosRoute: typeof TodosRoute
-  BookingsIdRoute: typeof BookingsIdRoute
-  BookingsNewRoute: typeof BookingsNewRoute
-  ApprovalsIndexRoute: typeof ApprovalsIndexRoute
-  BookingsIndexRoute: typeof BookingsIndexRoute
-  ReportsIndexRoute: typeof ReportsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -137,52 +65,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/reports/': {
-      id: '/reports/'
-      path: '/reports'
-      fullPath: '/reports'
-      preLoaderRoute: typeof ReportsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bookings/': {
-      id: '/bookings/'
-      path: '/bookings'
-      fullPath: '/bookings'
-      preLoaderRoute: typeof BookingsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/approvals/': {
-      id: '/approvals/'
-      path: '/approvals'
-      fullPath: '/approvals'
-      preLoaderRoute: typeof ApprovalsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bookings/new': {
-      id: '/bookings/new'
-      path: '/bookings/new'
-      fullPath: '/bookings/new'
-      preLoaderRoute: typeof BookingsNewRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bookings/$id': {
-      id: '/bookings/$id'
-      path: '/bookings/$id'
-      fullPath: '/bookings/$id'
-      preLoaderRoute: typeof BookingsIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TodosRoute: TodosRoute,
-  BookingsIdRoute: BookingsIdRoute,
-  BookingsNewRoute: BookingsNewRoute,
-  ApprovalsIndexRoute: ApprovalsIndexRoute,
-  BookingsIndexRoute: BookingsIndexRoute,
-  ReportsIndexRoute: ReportsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
