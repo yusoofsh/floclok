@@ -19,9 +19,9 @@
   "dependencies": {},
   "devDependencies": {
     "@biomejs/biome": "2.2.2",
-    "ultracite": "5.3.3",
     "husky": "^9.1.7",
-    "lint-staged": "^16.1.2"
+    "lint-staged": "^16.1.6",
+    "ultracite": "5.3.3"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
