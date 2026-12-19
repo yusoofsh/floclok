@@ -1,7 +1,6 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form";
-import { zodValidator } from "@tanstack/zod-form-adapter";
 import { Car, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -85,7 +84,6 @@ export function VehicleForm({
         setIsSubmitting(false);
       }
     },
-    validatorAdapter: zodValidator(),
   });
 
   const handleSubmit = (e: React.FormEvent) => {

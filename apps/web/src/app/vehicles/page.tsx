@@ -8,7 +8,6 @@ import {
   VehicleList,
 } from "@/components/vehicle-components";
 import { type VehicleFormData, vehicleFormSchema } from "@/lib/validations";
-import { api } from "../../../../../packages/backend/convex/_generated/api";
 
 const MOCK_DELAY_MS = 1000;
 
@@ -26,9 +25,6 @@ export default function VehiclesPage() {
   const handleSubmitVehicle = async (data: VehicleFormData) => {
     // Validate the data
     vehicleFormSchema.parse(data);
-
-    // TODO: Call Convex mutation to create vehicle
-    const vehicleId = await api.vehicles.createVehicle(data);
 
     // Simulate API call
     await new Promise((resolve) => setTimeout(resolve, MOCK_DELAY_MS));
