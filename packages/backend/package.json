@@ -13,6 +13,6 @@
     "typescript": "^5.9.2"
   },
   "dependencies": {
-    "convex": "^1.27.0"
+    "convex": "^1.51.2"
   }
 }
