@@ -183,6 +183,7 @@ export const getApprovalHierarchy = query({
 
     // Build approval chain by following manager relationships
     while (currentUser.managerId) {
+      // biome-ignore lint/performance/noAwaitInLoops: each iteration looks up the previous manager, so the walk has to await one lookup at a time.
       const manager = await ctx.db.get(currentUser.managerId);
       if (!manager) {
         break;

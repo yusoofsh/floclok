@@ -24,5 +24,20 @@
     "ultracite/biome/core",
     "ultracite/biome/react",
     "ultracite/biome/next"
+  ],
+  "overrides": [
+    {
+      "includes": [
+        "apps/web/src/components/vehicle-components.tsx",
+        "apps/web/src/components/vehicle-form.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "performance": {
+            "noJsxPropsBind": "off"
+          }
+        }
+      }
+    }
   ]
 }

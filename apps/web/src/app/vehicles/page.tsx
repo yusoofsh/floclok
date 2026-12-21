@@ -7,7 +7,8 @@ import {
   SimpleVehicleForm,
   VehicleList,
 } from "@/components/vehicle-components";
-import { type VehicleFormData, vehicleFormSchema } from "@/lib/validations";
+import type { VehicleFormData } from "@/lib/validations";
+import { vehicleFormSchema } from "@/lib/validations";
 
 const MOCK_DELAY_MS = 1000;
 

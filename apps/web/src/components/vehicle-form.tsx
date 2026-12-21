@@ -14,31 +14,73 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import type { VehicleFormData } from "@/lib/validations";
 import {
   DEFAULT_FUEL_CONSUMPTION,
   DEFAULT_VEHICLE_CAPACITY,
-  type VehicleFormData,
   vehicleFormSchema,
 } from "@/lib/validations";
 
-type VehicleFormProps = {
-  onSubmit: (data: VehicleFormData) => Promise<void>;
-  onCancel?: () => void;
+interface VehicleFormProps {
   initialData?: Partial<VehicleFormData>;
   isLoading?: boolean;
+  onCancel?: () => void;
+  onSubmit: (data: VehicleFormData) => Promise<void>;
   submitLabel?: string;
-};
+}
 
-type FormFieldProps = {
-  field: any;
+function useVehicleForm(
+  initialData: Partial<VehicleFormData> | undefined,
+  handleSubmit: (data: VehicleFormData) => Promise<void>
+) {
+  return useForm({
+    defaultValues: {
+      licensePlate: initialData?.licensePlate || "",
+      type: initialData?.type || "personnel",
+      ownership: initialData?.ownership || "owned",
+      brand: initialData?.brand || "",
+      model: initialData?.model || "",
+      year: initialData?.year || new Date().getFullYear(),
+      capacity: initialData?.capacity || DEFAULT_VEHICLE_CAPACITY,
+      fuelType: initialData?.fuelType || "gasoline",
+      region: initialData?.region || "",
+      rentalCompany: initialData?.rentalCompany || "",
+      registrationExpiry: initialData?.registrationExpiry || new Date(),
+      insuranceExpiry: initialData?.insuranceExpiry || new Date(),
+      currentMileage: initialData?.currentMileage || 0,
+      fuelConsumptionRate:
+        initialData?.fuelConsumptionRate || DEFAULT_FUEL_CONSUMPTION,
+    } as VehicleFormData,
+    onSubmit: async ({ value }) => {
+      await handleSubmit(value);
+    },
+  });
+}
+
+type VehicleFormApi = ReturnType<typeof useVehicleForm>;
+
+// The wrapper and the error renderer only read `state.meta.errors`, so they
+// stay decoupled from the form's generic parameters instead of restating them.
+// Each entry is a Standard Schema issue (`{ message }`), or `undefined` while
+// the field has not been validated yet.
+interface FieldWithErrors {
+  state: { meta: { errors: Array<{ message: string } | undefined> } };
+}
+
+interface FormFieldProps {
   children: React.ReactNode;
-};
+  field: FieldWithErrors;
+}
 
-const FormFieldError = ({ field }: { field: any }) => {
-  if (field.state.meta.errors.length === 0) return null;
+const FormFieldError = ({ field }: { field: FieldWithErrors }) => {
+  if (field.state.meta.errors.length === 0) {
+    return null;
+  }
 
   return (
-    <p className="mt-1 text-red-600 text-sm">{field.state.meta.errors[0]}</p>
+    <p className="mt-1 text-sm text-red-600">
+      {field.state.meta.errors[0]?.message}
+    </p>
   );
 };
 
@@ -58,32 +100,13 @@ export function VehicleForm({
 }: VehicleFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const form = useForm({
-    defaultValues: {
-      licensePlate: initialData?.licensePlate || "",
-      type: initialData?.type || "personnel",
-      ownership: initialData?.ownership || "owned",
-      brand: initialData?.brand || "",
-      model: initialData?.model || "",
-      year: initialData?.year || new Date().getFullYear(),
-      capacity: initialData?.capacity || DEFAULT_VEHICLE_CAPACITY,
-      fuelType: initialData?.fuelType || "gasoline",
-      region: initialData?.region || "",
-      rentalCompany: initialData?.rentalCompany || "",
-      registrationExpiry: initialData?.registrationExpiry || new Date(),
-      insuranceExpiry: initialData?.insuranceExpiry || new Date(),
-      currentMileage: initialData?.currentMileage || 0,
-      fuelConsumptionRate:
-        initialData?.fuelConsumptionRate || DEFAULT_FUEL_CONSUMPTION,
-    } as VehicleFormData,
-    onSubmit: async ({ value }) => {
-      setIsSubmitting(true);
-      try {
-        await onSubmit(value);
-      } finally {
-        setIsSubmitting(false);
-      }
-    },
+  const form = useVehicleForm(initialData, async (value) => {
+    setIsSubmitting(true);
+    try {
+      await onSubmit(value);
+    } finally {
+      setIsSubmitting(false);
+    }
   });
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -123,16 +146,16 @@ export function VehicleForm({
   );
 }
 
-const BasicInformationSection = ({ form }: { form: any }) => (
+const BasicInformationSection = ({ form }: { form: VehicleFormApi }) => (
   <div className="space-y-4">
-    <h3 className="font-medium text-lg">Basic Information</h3>
+    <h3 className="text-lg font-medium">Basic Information</h3>
 
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <form.Field
         name="licensePlate"
         validators={{ onChange: vehicleFormSchema.shape.licensePlate }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>License Plate *</Label>
             <Input
@@ -152,7 +175,7 @@ const BasicInformationSection = ({ form }: { form: any }) => (
         name="type"
         validators={{ onChange: vehicleFormSchema.shape.type }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Vehicle Type *</Label>
             <Select
@@ -177,7 +200,7 @@ const BasicInformationSection = ({ form }: { form: any }) => (
         name="brand"
         validators={{ onChange: vehicleFormSchema.shape.brand }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Brand *</Label>
             <Input
@@ -197,7 +220,7 @@ const BasicInformationSection = ({ form }: { form: any }) => (
         name="model"
         validators={{ onChange: vehicleFormSchema.shape.model }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Model *</Label>
             <Input
@@ -217,7 +240,7 @@ const BasicInformationSection = ({ form }: { form: any }) => (
         name="year"
         validators={{ onChange: vehicleFormSchema.shape.year }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Year *</Label>
             <Input
@@ -237,16 +260,16 @@ const BasicInformationSection = ({ form }: { form: any }) => (
   </div>
 );
 
-const OwnershipLocationSection = ({ form }: { form: any }) => (
+const OwnershipLocationSection = ({ form }: { form: VehicleFormApi }) => (
   <div className="space-y-4">
-    <h3 className="font-medium text-lg">Ownership & Location</h3>
+    <h3 className="text-lg font-medium">Ownership & Location</h3>
 
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <form.Field
         name="ownership"
         validators={{ onChange: vehicleFormSchema.shape.ownership }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Ownership Type *</Label>
             <Select
@@ -269,7 +292,7 @@ const OwnershipLocationSection = ({ form }: { form: any }) => (
         name="region"
         validators={{ onChange: vehicleFormSchema.shape.region }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Region *</Label>
             <Input
@@ -290,7 +313,7 @@ const OwnershipLocationSection = ({ form }: { form: any }) => (
       name="rentalCompany"
       validators={{ onChange: vehicleFormSchema.shape.rentalCompany }}
     >
-      {(field: any) => (
+      {(field) => (
         <FormFieldWrapper field={field}>
           <Label htmlFor={field.name}>Rental Company (if rented)</Label>
           <Input
@@ -308,16 +331,16 @@ const OwnershipLocationSection = ({ form }: { form: any }) => (
   </div>
 );
 
-const TechnicalSpecsSection = ({ form }: { form: any }) => (
+const TechnicalSpecsSection = ({ form }: { form: VehicleFormApi }) => (
   <div className="space-y-4">
-    <h3 className="font-medium text-lg">Technical Specifications</h3>
+    <h3 className="text-lg font-medium">Technical Specifications</h3>
 
     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
       <form.Field
         name="capacity"
         validators={{ onChange: vehicleFormSchema.shape.capacity }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Capacity *</Label>
             <Input
@@ -338,7 +361,7 @@ const TechnicalSpecsSection = ({ form }: { form: any }) => (
         name="fuelType"
         validators={{ onChange: vehicleFormSchema.shape.fuelType }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Fuel Type *</Label>
             <Select
@@ -361,7 +384,7 @@ const TechnicalSpecsSection = ({ form }: { form: any }) => (
         name="fuelConsumptionRate"
         validators={{ onChange: vehicleFormSchema.shape.fuelConsumptionRate }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Fuel Consumption (L/100km) *</Label>
             <Input
@@ -382,16 +405,16 @@ const TechnicalSpecsSection = ({ form }: { form: any }) => (
   </div>
 );
 
-const DocumentationSection = ({ form }: { form: any }) => (
+const DocumentationSection = ({ form }: { form: VehicleFormApi }) => (
   <div className="space-y-4">
-    <h3 className="font-medium text-lg">Documentation & Status</h3>
+    <h3 className="text-lg font-medium">Documentation & Status</h3>
 
     <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
       <form.Field
         name="currentMileage"
         validators={{ onChange: vehicleFormSchema.shape.currentMileage }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Current Mileage (km) *</Label>
             <Input
@@ -412,7 +435,7 @@ const DocumentationSection = ({ form }: { form: any }) => (
         name="registrationExpiry"
         validators={{ onChange: vehicleFormSchema.shape.registrationExpiry }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Registration Expiry *</Label>
             <Input
@@ -436,7 +459,7 @@ const DocumentationSection = ({ form }: { form: any }) => (
         name="insuranceExpiry"
         validators={{ onChange: vehicleFormSchema.shape.insuranceExpiry }}
       >
-        {(field: any) => (
+        {(field) => (
           <FormFieldWrapper field={field}>
             <Label htmlFor={field.name}>Insurance Expiry *</Label>
             <Input
@@ -471,7 +494,7 @@ const FormActions = ({
   submitLabel: string;
 }) => (
   <div className="flex justify-end space-x-4 pt-6">
-    {onCancel && (
+    {onCancel ? (
       <Button
         disabled={isSubmitting || isLoading}
         onClick={onCancel}
@@ -480,7 +503,7 @@ const FormActions = ({
       >
         Cancel
       </Button>
-    )}
+    ) : null}
 
     <Button
       className="min-w-[120px]"

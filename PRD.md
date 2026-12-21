@@ -3,14 +3,17 @@
 ## Project Overview
 
 ### Background
+
 A nickel mining company with multiple locations (head office, branch office, and six mining sites across different regions) requires a web application to monitor and manage their vehicle fleet. The company operates both owned and rented vehicles for personnel transportation and goods transportation.
 
 ### Product Vision
+
 Develop a comprehensive vehicle booking management system that enables efficient vehicle reservation, multi-level approval workflows, fuel consumption monitoring, service scheduling, and usage history tracking.
 
 ## Technical Stack & Architecture
 
 ### Current Codebase Foundation
+
 - **Framework**: Next.js 15.5.0 with React 19.1.0
 - **Backend**: Convex (real-time database and backend)
 - **Styling**: Tailwind CSS v4.1.13
@@ -21,6 +24,7 @@ Develop a comprehensive vehicle booking management system that enables efficient
 - **Code Quality**: Biome linter/formatter with Ultracite
 
 ### Architecture Pattern
+
 - **Monorepo Structure**: Turborepo with apps/web and packages/backend
 - **Desktop Support**: Tauri integration for native desktop app
 - **Cloud Deployment**: Cloudflare Workers with OpenNext
@@ -31,6 +35,7 @@ Develop a comprehensive vehicle booking management system that enables efficient
 ### 1. User Management & Authentication
 
 #### User Roles
+
 - **Admin**: System administrators with full access
 - **Approver**: Personnel with approval authority (multi-level)
 - **Employee**: Regular users who can request vehicles
@@ -38,6 +43,7 @@ Develop a comprehensive vehicle booking management system that enables efficient
 - **Driver**: Assigned vehicle drivers
 
 #### Authentication Features
+
 - Secure login/logout
 - Role-based access control (RBAC)
 - Session management
@@ -46,6 +52,7 @@ Develop a comprehensive vehicle booking management system that enables efficient
 ### 2. Vehicle Booking System
 
 #### Core Booking Features
+
 - **Vehicle Reservation Request**
   - Date/time selection
   - Duration specification
@@ -67,6 +74,7 @@ Develop a comprehensive vehicle booking management system that enables efficient
   - Comments/notes for each approval level
 
 #### Vehicle Management
+
 - **Vehicle Registration**
   - Vehicle type (personnel/goods transport)
   - Ownership type (owned/rented)
@@ -82,6 +90,7 @@ Develop a comprehensive vehicle booking management system that enables efficient
 ### 3. Dashboard & Analytics
 
 #### Main Dashboard Features
+
 - **Vehicle Usage Analytics**
   - Usage statistics by vehicle
   - Monthly/quarterly usage reports
@@ -99,6 +108,7 @@ Develop a comprehensive vehicle booking management system that enables efficient
   - Vehicles under maintenance
 
 #### Graphical Reports
+
 - Vehicle usage trends (line charts)
 - Vehicle type distribution (pie charts)
 - Regional usage comparison (bar charts)
@@ -108,11 +118,13 @@ Develop a comprehensive vehicle booking management system that enables efficient
 ### 4. Reporting System
 
 #### Export Capabilities
+
 - **Excel Export** for all reports
 - **PDF Generation** for formal reports
 - **CSV Export** for data analysis
 
 #### Report Types
+
 - Periodic booking reports (daily/weekly/monthly)
 - Vehicle utilization reports
 - Fuel consumption reports
@@ -123,18 +135,21 @@ Develop a comprehensive vehicle booking management system that enables efficient
 ### 5. Fleet Monitoring
 
 #### Fuel Management
+
 - Fuel consumption tracking
 - Fuel cost analysis
 - Fuel efficiency reports
 - Refueling history
 
 #### Maintenance Management
+
 - Service scheduling
 - Maintenance history
 - Service reminders
 - Maintenance cost tracking
 
 #### Usage History
+
 - Trip logs
 - Mileage tracking
 - Route information
@@ -150,7 +165,7 @@ interface User {
   id: string;
   email: string;
   name: string;
-  role: 'admin' | 'approver' | 'employee' | 'pool_manager' | 'driver';
+  role: "admin" | "approver" | "employee" | "pool_manager" | "driver";
   department: string;
   region: string;
   managerId?: string; // For approval hierarchy
@@ -163,14 +178,14 @@ interface User {
 interface Vehicle {
   id: string;
   licensePlate: string;
-  type: 'personnel' | 'goods';
-  ownership: 'owned' | 'rented';
+  type: "personnel" | "goods";
+  ownership: "owned" | "rented";
   brand: string;
   model: string;
   year: number;
   capacity: number;
-  fuelType: 'gasoline' | 'diesel';
-  status: 'available' | 'in_use' | 'maintenance' | 'retired';
+  fuelType: "gasoline" | "diesel";
+  status: "available" | "in_use" | "maintenance" | "retired";
   region: string;
   rentalCompany?: string;
   registrationExpiry: Date;
@@ -190,8 +205,8 @@ interface BookingRequest {
   destination: string;
   purpose: string;
   passengerCount: number;
-  priority: 'low' | 'medium' | 'high' | 'urgent';
-  status: 'pending' | 'approved' | 'rejected' | 'completed' | 'cancelled';
+  priority: "low" | "medium" | "high" | "urgent";
+  status: "pending" | "approved" | "rejected" | "completed" | "cancelled";
   notes?: string;
   createdAt: Date;
   updatedAt: Date;
@@ -203,7 +218,7 @@ interface BookingApproval {
   bookingId: string;
   approverId: string;
   level: number; // 1, 2, 3, etc.
-  status: 'pending' | 'approved' | 'rejected';
+  status: "pending" | "approved" | "rejected";
   comments?: string;
   approvedAt?: Date;
   createdAt: Date;
@@ -221,7 +236,7 @@ interface Trip {
   actualStartTime: Date;
   actualEndTime: Date;
   route: string;
-  status: 'active' | 'completed' | 'cancelled';
+  status: "active" | "completed" | "cancelled";
   createdAt: Date;
   updatedAt: Date;
 }
@@ -230,13 +245,13 @@ interface Trip {
 interface MaintenanceRecord {
   id: string;
   vehicleId: string;
-  type: 'routine' | 'repair' | 'inspection';
+  type: "routine" | "repair" | "inspection";
   description: string;
   cost: number;
   performedBy: string;
   scheduledDate: Date;
   completedDate?: Date;
-  status: 'scheduled' | 'in_progress' | 'completed' | 'cancelled';
+  status: "scheduled" | "in_progress" | "completed" | "cancelled";
   nextServiceDate?: Date;
   createdAt: Date;
   updatedAt: Date;
@@ -259,6 +274,7 @@ interface ActivityLog {
 ## User Interface Requirements
 
 ### Design Principles
+
 - **Responsive Design**: Mobile-first approach
 - **Accessibility**: WCAG 2.1 AA compliance
 - **Modern UI**: Clean, intuitive interface using shadcn/ui components
@@ -268,30 +284,35 @@ interface ActivityLog {
 ### Key Pages/Components
 
 #### 1. Dashboard
+
 - Overview cards with key metrics
 - Interactive charts and graphs
 - Quick action buttons
 - Recent activity feed
 
 #### 2. Booking Management
+
 - Calendar view for scheduling
 - Vehicle selection interface
 - Multi-step booking form
 - Approval workflow visualization
 
 #### 3. Vehicle Fleet Overview
+
 - Vehicle grid/list view
 - Filter and search functionality
 - Vehicle detail modals
 - Status indicators
 
 #### 4. Reports & Analytics
+
 - Report builder interface
 - Chart customization
 - Export options
 - Scheduled reports
 
 #### 5. Administration
+
 - User management interface
 - System configuration
 - Approval workflow setup
@@ -300,12 +321,14 @@ interface ActivityLog {
 ## Technical Requirements
 
 ### Performance
+
 - Page load time < 2 seconds
 - Real-time updates with Convex
 - Efficient data pagination
 - Optimistic UI updates
 
 ### Security
+
 - JWT-based authentication
 - Role-based access control
 - Input validation and sanitization
@@ -313,12 +336,14 @@ interface ActivityLog {
 - Secure API endpoints
 
 ### Scalability
+
 - Horizontal scaling support
 - Database query optimization
 - Caching strategies
 - CDN integration
 
 ### Integration
+
 - Email notification system
 - SMS alerts (optional)
 - Excel/PDF export libraries
@@ -327,24 +352,28 @@ interface ActivityLog {
 ## Development Phases
 
 ### Phase 1: Foundation (Weeks 1-2)
+
 - User authentication and authorization
 - Basic vehicle and user management
 - Core database schema implementation
 - Basic UI components
 
 ### Phase 2: Core Features (Weeks 3-4)
+
 - Vehicle booking system
 - Multi-level approval workflow
 - Dashboard with basic analytics
 - Activity logging
 
 ### Phase 3: Advanced Features (Weeks 5-6)
+
 - Advanced reporting and exports
 - Fuel and maintenance management
 - Enhanced dashboard with charts
 - Mobile responsiveness
 
 ### Phase 4: Polish & Deployment (Weeks 7-8)
+
 - UI/UX refinements
 - Performance optimization
 - Testing and bug fixes
@@ -353,6 +382,7 @@ interface ActivityLog {
 ## Success Metrics
 
 ### Key Performance Indicators (KPIs)
+
 - Booking process completion time
 - User adoption rate
 - System uptime (99.9% target)
@@ -360,6 +390,7 @@ interface ActivityLog {
 - User satisfaction score
 
 ### Business Metrics
+
 - Vehicle utilization improvement
 - Fuel cost reduction
 - Maintenance cost optimization
@@ -368,6 +399,7 @@ interface ActivityLog {
 ## Testing Strategy
 
 ### Test Coverage
+
 - Unit tests for business logic
 - Integration tests for API endpoints
 - E2E tests for critical user flows
@@ -375,6 +407,7 @@ interface ActivityLog {
 - Security testing
 
 ### Quality Assurance
+
 - Code review process
 - Automated testing pipeline
 - Manual testing for UI/UX
@@ -383,28 +416,33 @@ interface ActivityLog {
 ## Documentation Requirements
 
 ### Technical Documentation
+
 - API documentation
 - Database schema documentation
 - Deployment guide
 - Configuration guide
 
 ### User Documentation
+
 - User manual
 - Admin guide
 - Training materials
 - Troubleshooting guide
 
 ### README.md Contents
+
 ```markdown
 # Vehicle Booking Management System
 
 ## Default Credentials
+
 - Admin: admin@company.com / admin123
 - Pool Manager: pool@company.com / pool123
 - Approver: approver@company.com / approver123
 - Employee: employee@company.com / employee123
 
 ## Technical Specifications
+
 - Next.js 15.5.0
 - React 19.1.0
 - Convex Database
@@ -412,28 +450,34 @@ interface ActivityLog {
 - Tailwind CSS 4.1.13
 
 ## Installation & Setup
+
 [Detailed setup instructions]
 
 ## Usage Guide
+
 [Comprehensive usage documentation]
 
 ## Features
+
 [Feature list and descriptions]
 ```
 
 ## Risk Mitigation
 
 ### Technical Risks
+
 - Database performance with large datasets
 - Real-time synchronization issues
 - Third-party service dependencies
 
 ### Business Risks
+
 - User adoption resistance
 - Complex approval workflows
 - Data migration challenges
 
 ### Mitigation Strategies
+
 - Performance monitoring and optimization
 - Comprehensive testing
 - User training and support
@@ -442,6 +486,7 @@ interface ActivityLog {
 ## Future Enhancements
 
 ### Potential Features
+
 - Mobile app development
 - GPS tracking integration
 - Predictive maintenance

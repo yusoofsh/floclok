@@ -40,14 +40,11 @@ bun dev
 Open [http://localhost:3001](http://localhost:3001) in your browser to see the web application.
 Your app will connect to the Convex cloud backend automatically.
 
-
-
-
 ## Deployment (Alchemy)
+
 - Web dev: cd apps/web && bun dev
 - Web deploy: cd apps/web && bun deploy
 - Web destroy: cd apps/web && bun destroy
-
 
 ## Project Structure
 

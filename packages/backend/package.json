@@ -1,18 +1,18 @@
 {
   "name": "@floclok/backend",
   "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
   "scripts": {
     "dev": "convex dev",
     "dev:setup": "convex dev --configure --until-success"
   },
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "dependencies": {
+    "convex": "^1.51.2"
+  },
   "devDependencies": {
     "@types/node": "^24.3.3",
     "typescript": "^7.0.2"
-  },
-  "dependencies": {
-    "convex": "^1.51.2"
   }
 }
