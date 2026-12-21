@@ -13,22 +13,22 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import type { VehicleFormData } from "@/lib/validations";
 import {
   DEFAULT_FUEL_CONSUMPTION,
   DEFAULT_VEHICLE_CAPACITY,
-  type VehicleFormData,
 } from "@/lib/validations";
 
-type VehicleListProps = {
+interface VehicleListProps {
   onCreateVehicle: () => void;
-};
+}
 
 export function VehicleList({ onCreateVehicle }: VehicleListProps) {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-bold text-2xl tracking-tight">Vehicles</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Vehicles</h1>
           <p className="text-muted-foreground">
             Manage your company vehicle fleet
           </p>
@@ -49,9 +49,9 @@ export function VehicleList({ onCreateVehicle }: VehicleListProps) {
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center justify-center py-12 text-center">
-            <Car className="mb-4 h-12 w-12 text-muted-foreground" />
-            <h3 className="mb-2 font-medium text-lg">No vehicles found</h3>
-            <p className="mb-4 text-muted-foreground text-sm">
+            <Car className="text-muted-foreground mb-4 h-12 w-12" />
+            <h3 className="mb-2 text-lg font-medium">No vehicles found</h3>
+            <p className="text-muted-foreground mb-4 text-sm">
               Add your first vehicle to start managing your fleet.
             </p>
             <Button onClick={onCreateVehicle}>Add Vehicle</Button>
@@ -62,12 +62,12 @@ export function VehicleList({ onCreateVehicle }: VehicleListProps) {
   );
 }
 
-type SimpleVehicleFormProps = {
-  onSubmit: (data: VehicleFormData) => Promise<void>;
-  onCancel?: () => void;
+interface SimpleVehicleFormProps {
   isLoading?: boolean;
+  onCancel?: () => void;
+  onSubmit: (data: VehicleFormData) => Promise<void>;
   submitLabel?: string;
-};
+}
 
 export function SimpleVehicleForm({
   onSubmit,
@@ -127,7 +127,7 @@ export function SimpleVehicleForm({
         <form className="space-y-6" onSubmit={handleSubmit}>
           {/* Basic Information */}
           <div className="space-y-4">
-            <h3 className="font-medium text-lg">Basic Information</h3>
+            <h3 className="text-lg font-medium">Basic Information</h3>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
@@ -216,7 +216,7 @@ export function SimpleVehicleForm({
 
           {/* Ownership & Location */}
           <div className="space-y-4">
-            <h3 className="font-medium text-lg">Ownership & Location</h3>
+            <h3 className="text-lg font-medium">Ownership & Location</h3>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
@@ -270,7 +270,7 @@ export function SimpleVehicleForm({
 
           {/* Technical Specifications */}
           <div className="space-y-4">
-            <h3 className="font-medium text-lg">Technical Specifications</h3>
+            <h3 className="text-lg font-medium">Technical Specifications</h3>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
@@ -335,7 +335,7 @@ export function SimpleVehicleForm({
 
           {/* Documentation */}
           <div className="space-y-4">
-            <h3 className="font-medium text-lg">Documentation & Status</h3>
+            <h3 className="text-lg font-medium">Documentation & Status</h3>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
@@ -398,7 +398,7 @@ export function SimpleVehicleForm({
 
           {/* Form Actions */}
           <div className="flex justify-end space-x-4 pt-6">
-            {onCancel && (
+            {onCancel ? (
               <Button
                 disabled={isSubmitting || isLoading}
                 onClick={onCancel}
@@ -407,7 +407,7 @@ export function SimpleVehicleForm({
               >
                 Cancel
               </Button>
-            )}
+            ) : null}
 
             <Button
               className="min-w-[120px]"

@@ -3,12 +3,7 @@
 import { Calendar, Car, Fuel, MapPin, Settings, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -18,13 +13,13 @@ import {
 } from "@/components/ui/dialog";
 import type { VehicleFormData } from "@/lib/validations";
 
-type VehicleDetailModalProps = {
+interface VehicleDetailModalProps {
   isOpen: boolean;
   onClose: () => void;
-  vehicle: VehicleFormData & { id: string };
-  onEdit: () => void;
   onDelete: () => void;
-};
+  onEdit: () => void;
+  vehicle: VehicleFormData & { id: string };
+}
 
 export function VehicleDetailModal({
   isOpen,
@@ -54,12 +49,12 @@ export function VehicleDetailModal({
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">License Plate</span>
+                <span className="text-sm font-medium">License Plate</span>
                 <Badge variant="outline">{vehicle.licensePlate}</Badge>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Type</span>
+                <span className="text-sm font-medium">Type</span>
                 <Badge
                   variant={
                     vehicle.type === "personnel" ? "default" : "secondary"
@@ -71,19 +66,19 @@ export function VehicleDetailModal({
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Brand & Model</span>
+                <span className="text-sm font-medium">Brand & Model</span>
                 <span className="text-sm">
                   {vehicle.brand} {vehicle.model}
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Year</span>
+                <span className="text-sm font-medium">Year</span>
                 <span className="text-sm">{vehicle.year}</span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Capacity</span>
+                <span className="text-sm font-medium">Capacity</span>
                 <span className="text-sm">{vehicle.capacity} persons</span>
               </div>
             </CardContent>
@@ -96,7 +91,7 @@ export function VehicleDetailModal({
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Ownership</span>
+                <span className="text-sm font-medium">Ownership</span>
                 <Badge
                   variant={
                     vehicle.ownership === "owned" ? "default" : "outline"
@@ -107,22 +102,22 @@ export function VehicleDetailModal({
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Region</span>
+                <span className="text-sm font-medium">Region</span>
                 <span className="flex items-center text-sm">
                   <MapPin className="mr-1 h-3 w-3" />
                   {vehicle.region}
                 </span>
               </div>
 
-              {vehicle.rentalCompany && (
+              {vehicle.rentalCompany ? (
                 <div className="flex items-center justify-between">
-                  <span className="font-medium text-sm">Rental Company</span>
+                  <span className="text-sm font-medium">Rental Company</span>
                   <span className="text-sm">{vehicle.rentalCompany}</span>
                 </div>
-              )}
+              ) : null}
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Current Mileage</span>
+                <span className="text-sm font-medium">Current Mileage</span>
                 <span className="text-sm">
                   {vehicle.currentMileage.toLocaleString()} km
                 </span>
@@ -139,7 +134,7 @@ export function VehicleDetailModal({
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Fuel Type</span>
+                <span className="text-sm font-medium">Fuel Type</span>
                 <span className="flex items-center text-sm">
                   <Fuel className="mr-1 h-3 w-3" />
                   {vehicle.fuelType === "gasoline" ? "Gasoline" : "Diesel"}
@@ -147,14 +142,14 @@ export function VehicleDetailModal({
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Fuel Consumption</span>
+                <span className="text-sm font-medium">Fuel Consumption</span>
                 <span className="text-sm">
                   {vehicle.fuelConsumptionRate} L/100km
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Status</span>
+                <span className="text-sm font-medium">Status</span>
                 <Badge
                   className="bg-green-100 text-green-800"
                   variant="default"
@@ -172,7 +167,7 @@ export function VehicleDetailModal({
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Registration Expiry</span>
+                <span className="text-sm font-medium">Registration Expiry</span>
                 <span className="flex items-center text-sm">
                   <Calendar className="mr-1 h-3 w-3" />
                   {vehicle.registrationExpiry.toLocaleDateString()}
@@ -180,7 +175,7 @@ export function VehicleDetailModal({
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Insurance Expiry</span>
+                <span className="text-sm font-medium">Insurance Expiry</span>
                 <span className="flex items-center text-sm">
                   <Calendar className="mr-1 h-3 w-3" />
                   {vehicle.insuranceExpiry.toLocaleDateString()}
@@ -188,14 +183,14 @@ export function VehicleDetailModal({
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Last Service</span>
+                <span className="text-sm font-medium">Last Service</span>
                 <span className="text-muted-foreground text-sm">
                   Not recorded
                 </span>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="font-medium text-sm">Next Service Due</span>
+                <span className="text-sm font-medium">Next Service Due</span>
                 <span className="text-muted-foreground text-sm">
                   Not scheduled
                 </span>
