@@ -7,26 +7,26 @@
     "packages/*"
   ],
   "scripts": {
-    "check": "biome check --write .",
-    "dev": "bun run --filter '*' dev",
     "build": "bun run --filter '*' build",
+    "check": "biome check --write .",
     "check-types": "bun run --filter '*' check-types",
+    "dev": "bun run --filter '*' dev",
     "dev:native": "bun run --filter native dev",
-    "dev:web": "bun run --filter web dev",
     "dev:server": "bun run --filter @floclok/backend dev",
-    "dev:setup": "bun run --filter @floclok/backend dev:setup"
+    "dev:setup": "bun run --filter @floclok/backend dev:setup",
+    "dev:web": "bun run --filter web dev"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
+      "bun x ultracite fix"
+    ]
   },
   "dependencies": {},
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
     "husky": "^9.1.7",
     "lint-staged": "^16.1.6",
-    "ultracite": "5.3.3"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
-      "bun x ultracite fix"
-    ]
+    "ultracite": "8.3.2"
   },
   "packageManager": "bun@1.2.21"
 }

@@ -86,7 +86,7 @@ export default function Dashboard() {
     <MainLayout currentPath="/" user={mockUser}>
       <div className="space-y-6">
         <div>
-          <h1 className="font-bold text-3xl tracking-tight">Dashboard</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
           <p className="text-muted-foreground">
             Welcome back! Here's what's happening with your fleet.
           </p>
@@ -97,17 +97,17 @@ export default function Dashboard() {
             const Icon = stat.icon;
             return (
               <div
-                className="rounded-lg border bg-card p-6 text-card-foreground shadow-sm"
+                className="bg-card text-card-foreground rounded-lg border p-6 shadow-sm"
                 key={stat.title}
               >
                 <div className="flex items-center justify-between space-y-0 pb-2">
-                  <h3 className="font-medium text-sm tracking-tight">
+                  <h3 className="text-sm font-medium tracking-tight">
                     {stat.title}
                   </h3>
                   <Icon className={`h-4 w-4 ${stat.color}`} />
                 </div>
                 <div className="space-y-1">
-                  <div className="font-bold text-2xl">{stat.value}</div>
+                  <div className="text-2xl font-bold">{stat.value}</div>
                   <p className="text-muted-foreground text-xs">{stat.change}</p>
                 </div>
               </div>
@@ -117,9 +117,9 @@ export default function Dashboard() {
 
         <div className="grid gap-6 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <div className="rounded-lg border bg-card">
+            <div className="bg-card rounded-lg border">
               <div className="flex items-center justify-between p-6">
-                <h2 className="font-semibold text-lg">Recent Bookings</h2>
+                <h2 className="text-lg font-semibold">Recent Bookings</h2>
                 <Button size="sm" variant="outline">
                   View All
                 </Button>
@@ -140,7 +140,7 @@ export default function Dashboard() {
                       </div>
                     </div>
                     <span
-                      className={`rounded-full px-2 py-1 font-medium text-xs ${getStatusColor(booking.status)}`}
+                      className={`rounded-full px-2 py-1 text-xs font-medium ${getStatusColor(booking.status)}`}
                     >
                       {booking.status.replace("_", " ")}
                     </span>
@@ -151,8 +151,8 @@ export default function Dashboard() {
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-lg border bg-card p-6">
-              <h2 className="mb-4 font-semibold text-lg">Quick Actions</h2>
+            <div className="bg-card rounded-lg border p-6">
+              <h2 className="mb-4 text-lg font-semibold">Quick Actions</h2>
               <div className="space-y-3">
                 <Button className="w-full justify-start" variant="outline">
                   <Calendar className="mr-2 h-4 w-4" />
@@ -169,8 +169,8 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="rounded-lg border bg-card p-6">
-              <h2 className="mb-4 font-semibold text-lg">Alerts</h2>
+            <div className="bg-card rounded-lg border p-6">
+              <h2 className="mb-4 text-lg font-semibold">Alerts</h2>
               <div className="space-y-3">
                 <div className="flex items-start space-x-2 rounded-lg bg-red-50 p-3">
                   <AlertTriangle className="mt-0.5 h-4 w-4 text-red-600" />

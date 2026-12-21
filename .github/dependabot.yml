@@ -15,8 +15,8 @@ updates:
       prefix: "chore(deps)"
     groups:
       minor-and-patch:
-        patterns: ["*"]
-        update-types: [minor, patch]
+        patterns: [ "*" ]
+        update-types: [ minor, patch ]
 
   - package-ecosystem: npm
     directory: /
@@ -32,8 +32,8 @@ updates:
       prefix: "chore(deps)"
     groups:
       minor-and-patch:
-        patterns: ["*"]
-        update-types: [minor, patch]
+        patterns: [ "*" ]
+        update-types: [ minor, patch ]
 
   - package-ecosystem: cargo
     directory: /apps/web/src-tauri
@@ -49,5 +49,5 @@ updates:
       prefix: "chore(deps)"
     groups:
       minor-and-patch:
-        patterns: ["*"]
-        update-types: [minor, patch]
+        patterns: [ "*" ]
+        update-types: [ minor, patch ]

@@ -3,14 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack --port=3001",
     "build": "next build",
-    "start": "next start",
-    "tauri": "tauri",
-    "desktop:dev": "tauri dev",
-    "desktop:build": "tauri build",
     "deploy": "alchemy deploy",
-    "destroy": "alchemy destroy"
+    "desktop:build": "tauri build",
+    "desktop:dev": "tauri dev",
+    "destroy": "alchemy destroy",
+    "dev": "next dev --turbopack --port=3001",
+    "start": "next start",
+    "tauri": "tauri"
   },
   "dependencies": {
     "@floclok/backend": "workspace:*",

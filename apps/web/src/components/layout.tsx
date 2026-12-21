@@ -1,16 +1,16 @@
 import { Header } from "@/components/header";
 import { Sidebar } from "@/components/sidebar";
 
-type MainLayoutProps = {
+interface MainLayoutProps {
   children: React.ReactNode;
   currentPath?: string;
+  onLogout?: () => void;
   user?: {
     name: string;
     email: string;
     role: string;
   };
-  onLogout?: () => void;
-};
+}
 
 export function MainLayout({
   children,
@@ -19,7 +19,7 @@ export function MainLayout({
   onLogout,
 }: MainLayoutProps) {
   return (
-    <div className="flex h-screen bg-background">
+    <div className="bg-background flex h-screen">
       <Sidebar currentPath={currentPath} userRole={user?.role} />
 
       <div className="flex flex-1 flex-col overflow-hidden">
