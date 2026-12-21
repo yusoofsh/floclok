@@ -3,7 +3,6 @@
   "files": {
     "ignoreUnknown": false,
     "includes": [
-      "**",
       "!**/.next",
       "!**/dist",
       "!**/.turbo",
@@ -22,6 +21,8 @@
     ]
   },
   "extends": [
-    "ultracite"
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "ultracite/biome/next"
   ]
 }
