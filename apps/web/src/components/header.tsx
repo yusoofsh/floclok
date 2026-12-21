@@ -9,23 +9,23 @@ import {
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/lib/utils";
 
-type HeaderProps = {
+interface HeaderProps {
+  onLogout?: () => void;
   user?: {
     name: string;
     email: string;
     role: string;
   };
-  onLogout?: () => void;
-};
+}
 
 export function Header({ user, onLogout }: HeaderProps) {
   return (
-    <header className="flex h-16 items-center justify-between border-b bg-background px-6">
+    <header className="bg-background flex h-16 items-center justify-between border-b px-6">
       <div className="flex items-center space-x-4">
         <div className="relative">
-          <Search className="-translate-y-1/2 absolute top-1/2 left-2 h-4 w-4 text-muted-foreground" />
+          <Search className="text-muted-foreground absolute top-1/2 left-2 h-4 w-4 -translate-y-1/2" />
           <input
-            className="h-9 w-[300px] rounded-md border border-input bg-background pr-3 pl-8 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring h-9 w-[300px] rounded-md border pr-3 pl-8 text-sm focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             placeholder="Search vehicles, bookings..."
             type="search"
           />
@@ -43,7 +43,7 @@ export function Header({ user, onLogout }: HeaderProps) {
         {user ? (
           <div className="flex items-center space-x-3">
             <div className="flex items-center space-x-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
+              <div className="bg-primary text-primary-foreground flex h-8 w-8 items-center justify-center rounded-full text-xs">
                 {getInitials(user.name)}
               </div>
               <div className="hidden text-sm md:block">
@@ -52,10 +52,10 @@ export function Header({ user, onLogout }: HeaderProps) {
                   {user.role.replace("_", " ")}
                 </div>
               </div>
-              <ChevronDown className="h-4 w-4 text-muted-foreground" />
+              <ChevronDown className="text-muted-foreground h-4 w-4" />
             </div>
 
-            <div className="h-6 w-px bg-border" />
+            <div className="bg-border h-6 w-px" />
 
             <div className="flex items-center space-x-1">
               <Button size="icon" variant="ghost">

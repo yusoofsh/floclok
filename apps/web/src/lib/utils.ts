@@ -1,4 +1,5 @@
-import { type ClassValue, clsx } from "clsx";
+import type { ClassValue } from "clsx";
+import { clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 const SECONDS_IN_MINUTE = 60;
@@ -77,7 +78,7 @@ export function capitalize(str: string): string {
 export function slugify(str: string): string {
   return str
     .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
-    .replace(/[\s_-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/[^\w\s-]/gu, "")
+    .replace(/[\s_-]+/gu, "-")
+    .replace(/^-+|-+$/gu, "");
 }

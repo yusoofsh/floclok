@@ -314,7 +314,7 @@ export const deleteVehicle = mutation({
   handler: async (ctx, args) => {
     // Check if user has permission (only admin)
     const user = await ctx.db.get(args.deletedBy);
-    if (!user || user.role !== "admin") {
+    if (user?.role !== "admin") {
       throw new ConvexError("Unauthorized: Only admins can delete vehicles");
     }
 
@@ -431,16 +431,16 @@ export const getMaintenanceAlerts = query({
       : vehicles;
 
     // Type definition for maintenance alerts
-    type MaintenanceAlert = {
-      type: "registration" | "insurance";
-      vehicleId: string;
-      licensePlate: string;
+    interface MaintenanceAlert {
       brand: string;
-      model: string;
+      daysUntilExpiry: number;
       expiryDate: number;
       isOverdue: boolean;
-      daysUntilExpiry: number;
-    };
+      licensePlate: string;
+      model: string;
+      type: "registration" | "insurance";
+      vehicleId: string;
+    }
 
     // Find vehicles with upcoming or overdue maintenance
     const alerts = filteredVehicles

@@ -20,8 +20,14 @@ export const vehicleFormSchema = z.object({
   licensePlate: z
     .string()
     .min(1, "License plate is required")
-    .max(MAX_LICENSE_PLATE_LENGTH, "License plate must be 20 characters or less")
-    .regex(/^[A-Z]{1,2}\s?\d{1,4}\s?[A-Z]{0,3}$/, "License plate must follow Indonesian format (e.g., AB 1234 CD)"),
+    .max(
+      MAX_LICENSE_PLATE_LENGTH,
+      "License plate must be 20 characters or less"
+    )
+    .regex(
+      /^[A-Z]{1,2}\s?\d{1,4}\s?[A-Z]{0,3}$/u,
+      "License plate must follow Indonesian format (e.g., AB 1234 CD)"
+    ),
 
   type: z.enum(["personnel", "goods"], {
     message: "Vehicle type is required",
@@ -68,7 +74,10 @@ export const vehicleFormSchema = z.object({
 
   rentalCompany: z
     .string()
-    .max(MAX_RENTAL_COMPANY_LENGTH, "Rental company name must be 100 characters or less")
+    .max(
+      MAX_RENTAL_COMPANY_LENGTH,
+      "Rental company name must be 100 characters or less"
+    )
     .optional(),
 
   registrationExpiry: z
@@ -95,7 +104,10 @@ export const vehicleFormSchema = z.object({
       message: "Fuel consumption rate is required and must be a number",
     })
     .min(1, "Fuel consumption rate must be at least 1 L/100km")
-    .max(MAX_FUEL_CONSUMPTION, "Fuel consumption rate cannot exceed 50 L/100km"),
+    .max(
+      MAX_FUEL_CONSUMPTION,
+      "Fuel consumption rate cannot exceed 50 L/100km"
+    ),
 });
 
 export type VehicleFormData = z.infer<typeof vehicleFormSchema>;
