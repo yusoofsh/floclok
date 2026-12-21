@@ -42,7 +42,7 @@
     "alchemy": "^0.94.0",
     "dotenv": "^17.2.2",
     "tailwindcss": "^4.1.13",
-    "typescript": "^5.9.2",
+    "typescript": "^7.0.2",
     "wrangler": "^4.36.0"
   }
 }
