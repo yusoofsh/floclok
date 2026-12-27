@@ -9,7 +9,7 @@
     "dev:setup": "convex dev --configure --until-success"
   },
   "dependencies": {
-    "convex": "^1.51.2"
+    "convex": "^1.52.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
